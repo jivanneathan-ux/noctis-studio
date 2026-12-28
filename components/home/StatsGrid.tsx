@@ -22,7 +22,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
     const duration = 1500;
     let frame = 0;
     function tick(now: number) {
-      const progress = Math.min((now - start) / duration, 1);
+      const progress = Math.max(0, Math.min((now - start) / duration, 1));
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(value * eased));
       if (progress < 1) frame = requestAnimationFrame(tick);
