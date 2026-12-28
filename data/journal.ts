@@ -12,6 +12,55 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "the-weight-of-shadow",
+    title: "The Weight of Shadow",
+    excerpt:
+      "Why the darkest parts of a frame often say the most, and how we learned to stop filling them.",
+    date: "Dec 12, 2026",
+    readTime: "6 min read",
+    tags: ["Essay"],
+    author: "Jivan Nathan",
+    cover: "/images/design/ember-hours.jpg",
+    content: [
+      "A shadow is not always the absence of an idea. Often it is the idea doing its quietest work.",
+      "When we begin a frame, we look for the place where the light stops. That edge can hold a gesture, a thought or the space around a person without asking for attention.",
+      "The practical consequence is that dark images age well. A photograph built on restraint does not need to explain itself to feel complete.",
+      "If you take one thing from this: before you add another light, ask what the darkness is doing for you.",
+    ],
+  },
+  {
+    slug: "chasing-blue-hour",
+    title: "Chasing Blue Hour",
+    excerpt:
+      "Twenty minutes of perfect light, and everything we do to be ready for them.",
+    date: "Nov 28, 2026",
+    readTime: "4 min read",
+    tags: ["Study"],
+    author: "Jivan Nathan",
+    cover: "/images/design/gallery-night.jpg",
+    content: [
+      "Blue hour asks for patience before it asks for a camera.",
+      "We arrive early, walk the location and learn where the last colour will land. By the time the light changes, the frame has already been imagined.",
+      "Those twenty minutes are rarely perfect. They are simply brief enough to make every decision matter.",
+    ],
+  },
+  {
+    slug: "notes-from-reykjavik",
+    title: "Notes from Reykjavík",
+    excerpt:
+      "Two weeks in a winter harbour, making portraits for Salt & Shadow.",
+    date: "Nov 02, 2026",
+    readTime: "5 min read",
+    tags: ["Field Notes"],
+    author: "Jivan Nathan",
+    cover: "/images/design/studio-bts.jpg",
+    content: [
+      "The harbour did not need to be photographed. It needed to be understood.",
+      "We spent the first days learning the weather and the second days letting people forget the camera was there.",
+      "The portraits that remained were not the most dramatic ones. They were the quietest.",
+    ],
+  },
+  {
     slug: "the-case-for-darkness",
     title: "The Case for Darkness",
     excerpt:

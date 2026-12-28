@@ -1,135 +1,85 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-
-const line = {
-  hidden: { y: "110%" },
-  show: (i: number) => ({
-    y: 0,
-    transition: { duration: 1, delay: 1.7 + i * 0.12, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
+import { motion } from "framer-motion";
+import { PillLink } from "@/components/ui/Editorial";
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
   return (
     <section
-      ref={ref}
-      aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      aria-labelledby="hero-title"
+      className="relative min-h-[100svh] overflow-hidden bg-ink"
     >
-      {/* Background */}
-      <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0">
+      <motion.div
+        initial={{ scale: 1.08, opacity: 0.5 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0"
+      >
         <Image
-          src="/images/hero.jpg"
-          alt="Photographer in a dark studio lit by a single shaft of warm light"
+          src="/images/design/hero.jpg"
+          alt="A figure moving through red fabric in a dark studio"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center opacity-85"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/60" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/25 to-ink/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" />
+      <div className="absolute inset-0 bg-ink/10" />
 
-      {/* Content */}
-      <motion.div
-        style={{ y: textY, opacity: fade }}
-        className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-16 pt-40 md:px-10 md:pb-24"
-      >
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 0.8 }}
-          className="mb-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-bronze"
+      <div className="corner-frame relative z-10 mx-auto flex min-h-[100svh] max-w-[1800px] flex-col px-5 pb-10 pt-28 md:px-10 md:pb-12 md:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65, duration: 0.7 }}
+          className="flex items-center justify-between gap-4 text-[8px] uppercase tracking-[0.22em] text-bone/55 md:text-[9px] md:tracking-[0.28em]"
         >
-          <span className="inline-block h-px w-10 bg-bronze" aria-hidden />
-          Photography &amp; Film Studio — Est. 2012
-        </motion.p>
+          <span>Photography / Film / Visual Storytelling</span>
+          <span className="hidden items-center gap-2 sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden />
+            REC&nbsp; 00:12:24:08
+          </span>
+          <span className="hidden md:inline">ISO 800&nbsp; · &nbsp;F/1.4&nbsp; · &nbsp;1/500</span>
+        </motion.div>
 
-        <h1 className="font-serif-display max-w-6xl text-[13vw] font-light leading-[0.95] tracking-tight text-bone sm:text-7xl md:text-8xl lg:text-[7.5rem]">
-          <span className="block overflow-hidden pb-1">
-            <motion.span custom={0} variants={line} initial="hidden" animate="show" className="block">
-              We photograph
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden pb-1">
-            <motion.span custom={1} variants={line} initial="hidden" animate="show" className="block">
-              the <em className="italic text-bronze">dark,</em>
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span custom={2} variants={line} initial="hidden" animate="show" className="block">
-              beautifully.
-            </motion.span>
-          </span>
-        </h1>
-
-        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mt-auto max-w-6xl pt-28 md:pt-36">
+          <motion.h1
+            id="hero-title"
+            initial={{ opacity: 0, y: 45 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.1, duration: 0.8 }}
-            className="max-w-md text-base leading-relaxed text-bone/75 md:text-lg"
+            transition={{ delay: 0.45, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-display text-[clamp(4.8rem,10vw,10rem)] font-light leading-[0.82] tracking-[-0.045em] text-bone"
           >
-            An independent studio crafting cinematic imagery for brands,
-            publications and people who refuse the ordinary.
-          </motion.p>
+            Stories told in
+            <span className="mt-2 block pl-[0.12em] italic text-bronze">
+              available light.
+            </span>
+          </motion.h1>
+
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.25, duration: 0.8 }}
-            className="flex flex-wrap items-center gap-4"
+            transition={{ delay: 0.9, duration: 0.8 }}
+            className="mt-9 flex flex-col gap-7 md:mt-12 md:flex-row md:items-end md:justify-between"
           >
-            <Link
-              href="/work"
-              className="group inline-flex items-center gap-3 bg-bone px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-ink transition-colors duration-300 hover:bg-bronze"
-            >
-              View selected work
-              <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 border border-bone/30 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.25em] text-bone transition-all duration-300 hover:border-bronze hover:text-bronze"
-            >
-              Start a project
-            </Link>
+            <p className="max-w-md text-sm leading-relaxed text-bone/70 md:text-base">
+              NOCTIS is an independent photography and film studio. We make quiet,
+              cinematic work for brands, artists and people with something to say.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <PillLink href="/work" variant="light">
+                Explore Our Work
+              </PillLink>
+              <PillLink href="/contact" variant="dark">
+                Start a Project
+              </PillLink>
+            </div>
           </motion.div>
         </div>
-
-        {/* Bottom meta row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5, duration: 1 }}
-          className="mt-16 flex items-center justify-between border-t border-line pt-6 text-[10px] uppercase tracking-[0.3em] text-ash"
-        >
-          <span>Kuala Lumpur — Worldwide</span>
-          <span className="hidden items-center gap-2 md:flex">
-            Scroll
-            <motion.span
-              animate={{ y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            >
-              <ArrowDown size={13} className="text-bronze" />
-            </motion.span>
-          </span>
-          <span>240+ Projects</span>
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

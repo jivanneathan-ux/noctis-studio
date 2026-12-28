@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { SectionLabel } from "./Editorial";
 
 interface SectionHeadingProps {
   label: string;
@@ -20,13 +21,10 @@ export default function SectionHeading({
       } ${className}`}
     >
       <Reveal>
-        <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-bronze">
-          <span className="inline-block h-px w-8 bg-bronze/60" aria-hidden />
-          {label}
-        </p>
+        <SectionLabel label={label} center={align === "center"} />
       </Reveal>
-      <Reveal delay={0.1}>
-        <h2 className="font-serif-display mt-5 text-4xl font-light leading-[1.05] tracking-tight text-bone md:text-5xl lg:text-6xl">
+      <Reveal delay={0.08}>
+        <h2 className="font-serif-display mt-6 text-5xl font-light leading-[0.95] tracking-[-0.025em] text-bone md:text-6xl lg:text-7xl">
           {title}
         </h2>
       </Reveal>

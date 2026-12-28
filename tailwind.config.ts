@@ -8,18 +8,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0a0a0a",
-        coal: "#111111",
-        charcoal: "#161616",
-        smoke: "#1e1e1c",
-        bone: "#f2efe9",
+        ink: "#080808",
+        coal: "#0d0d0d",
+        charcoal: "#141414",
+        smoke: "#1b1b1a",
+        bone: "#f3f0e9",
         boneDim: "#d8d3c8",
-        ash: "#8a8680",
-        bronze: "#c2a37a",
-        line: "rgba(242,239,233,0.12)",
+        ash: "#85827c",
+        bronze: "#d8c6a5",
+        ember: "#e56b4f",
+        line: "rgba(243,240,233,0.14)",
       },
       fontFamily: {
-        serif: ['"Fraunces Variable"', "Georgia", "serif"],
+        serif: ['"Cormorant Garamond Variable"', "Georgia", "serif"],
         sans: ['"Inter Variable"', "system-ui", "sans-serif"],
       },
       letterSpacing: {

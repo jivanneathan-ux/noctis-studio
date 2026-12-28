@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -7,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Loader from "@/components/ui/Loader";
+import MotionProvider from "@/components/ui/MotionProvider";
 import { siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
       "Cinematic photography and film for brands that refuse the ordinary.",
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/design/hero.jpg",
         width: 1280,
         height: 720,
         alt: "NOCTIS Studio — cinematic photography",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     title: "NOCTIS — Photography & Film Studio",
     description:
       "Cinematic photography and film for brands that refuse the ordinary.",
-    images: ["/images/hero.jpg"],
+    images: ["/images/design/hero.jpg"],
   },
   robots: {
     index: true,
@@ -99,18 +101,20 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Loader />
-        <CustomCursor />
-        <SmoothScroll />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-bone focus:px-4 focus:py-2 focus:text-ink"
-        >
-          Skip to content
-        </a>
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Loader />
+          <CustomCursor />
+          <SmoothScroll />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-bone focus:px-4 focus:py-2 focus:text-ink"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

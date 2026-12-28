@@ -1,52 +1,71 @@
 import Image from "next/image";
 import { Instagram } from "lucide-react";
-import { projects } from "@/data/projects";
+import { site } from "@/data/site";
+import { PillLink, SectionLabel } from "@/components/ui/Editorial";
 import Reveal from "@/components/ui/Reveal";
-import SectionHeading from "@/components/ui/SectionHeading";
+
+const images = [
+  { src: "/images/design/salt-shadow.jpg", alt: "Close portrait study" },
+  { src: "/images/design/ember-hours.jpg", alt: "Warm editorial portrait" },
+  { src: "/images/design/velvet-static.jpg", alt: "Veiled portrait in shadow" },
+  { src: "/images/design/hero.jpg", alt: "Red fabric movement study" },
+  { src: "/images/design/gallery-alley.jpg", alt: "Dark portrait in low light" },
+];
 
 export default function InstagramGrid() {
+  const instagram = site.socials.find((social) => social.label === "Instagram");
   return (
-    <section aria-labelledby="instagram-title" className="border-t border-line bg-coal px-5 py-24 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div id="instagram-title">
-            <SectionHeading label="On Instagram" title={<>Follow the <em className="italic text-bronze">process.</em></>} />
+    <section
+      id="instagram"
+      aria-labelledby="instagram-title"
+      className="border-b border-line bg-coal px-5 py-24 md:px-10 md:py-32"
+    >
+      <div className="mx-auto max-w-[1800px]">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <SectionLabel number="10" label="Follow the Process" />
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2
+                id="instagram-title"
+                className="font-serif-display mt-6 text-5xl font-light leading-[0.92] tracking-[-0.035em] text-bone md:text-7xl lg:text-8xl"
+              >
+                See what happens<br />
+                <em className="italic text-bronze">between the shots.</em>
+              </h2>
+            </Reveal>
           </div>
-          <Reveal delay={0.15}>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.25em] text-bone/80 transition-colors hover:text-bronze"
-            >
-              <Instagram size={15} /> @noctis.studio
-            </a>
+          <Reveal delay={0.14} className="lg:col-span-4 lg:justify-self-end">
+            <PillLink href={instagram?.href ?? "https://instagram.com"} external variant="dark">
+              @noctis.studio
+            </PillLink>
           </Reveal>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={(index % 4) * 0.08}>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} on Instagram`}
-                className="img-zoom group relative block aspect-square overflow-hidden bg-charcoal"
-              >
-                <Image
-                  src={project.cover}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-ink/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <Instagram size={22} className="text-bone" />
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+      </div>
+      <div className="mx-auto mt-14 grid max-w-[1800px] grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-20 lg:grid-cols-5 lg:gap-4">
+        {images.map((image, index) => (
+          <Reveal key={image.src} delay={index * 0.05}>
+            <a
+              href={instagram?.href ?? "https://instagram.com"}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${image.alt} on Instagram`}
+              className="group relative block aspect-square overflow-hidden bg-smoke"
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                className="img-zoom editorial-image object-cover"
+              />
+              <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-ink/40 text-bone/80 backdrop-blur-sm transition-colors group-hover:bg-bronze group-hover:text-ink">
+                <Instagram size={13} />
+              </span>
+            </a>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

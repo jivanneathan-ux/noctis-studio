@@ -1,31 +1,53 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import SelectedWork from "@/components/home/SelectedWork";
-import StudioIntro from "@/components/home/StudioIntro";
+import BehindTheScenes from "@/components/home/BehindTheScenes";
 import ServicesPreview from "@/components/home/ServicesPreview";
 import Showreel from "@/components/home/Showreel";
 import Approach from "@/components/home/Approach";
-import Stats from "@/components/home/Stats";
-import Clients from "@/components/home/Clients";
+import StatsGrid from "@/components/home/StatsGrid";
+import ClientsMarquee from "@/components/home/ClientsMarquee";
+import GalleryStrip from "@/components/home/GalleryStrip";
 import Testimonials from "@/components/home/Testimonials";
-import RecentGallery from "@/components/home/RecentGallery";
 import JournalPreview from "@/components/home/JournalPreview";
 import InstagramGrid from "@/components/home/InstagramGrid";
+import { site } from "@/data/site";
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: { absolute: "NOCTIS — Photography & Film Studio" },
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${site.fullName} — ${site.tagline}`,
+    description: site.description,
+    url: "/",
+    siteName: "NOCTIS Studio",
+    images: [
+      {
+        url: "/images/design/hero.jpg",
+        width: 1280,
+        height: 720,
+        alt: "NOCTIS Studio — stories told in available light",
+      },
+    ],
+  },
+};
+
+export default function Home() {
   return (
-    <>
+    <div className="bg-ink">
       <Hero />
       <SelectedWork />
-      <StudioIntro />
+      <BehindTheScenes />
       <ServicesPreview />
       <Showreel />
       <Approach />
-      <Stats />
-      <Clients />
+      <StatsGrid />
+      <ClientsMarquee />
+      <GalleryStrip />
       <Testimonials />
-      <RecentGallery />
       <JournalPreview />
       <InstagramGrid />
-    </>
+    </div>
   );
 }

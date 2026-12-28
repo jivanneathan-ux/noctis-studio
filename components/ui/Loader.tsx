@@ -8,22 +8,31 @@ export default function Loader() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDone(true);
+      return;
+    }
+
     const start = performance.now();
     const duration = 1500;
     let raf = 0;
+    let timeout = 0;
 
     function tick(now: number) {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * 100));
-      if (p < 1) {
+      if (progress < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setDone(true), 250);
+        timeout = window.setTimeout(() => setDone(true), 250);
       }
     }
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timeout);
+    };
   }, []);
 
   return (
@@ -54,9 +63,7 @@ export default function Loader() {
               style={{ width: `${count}%` }}
             />
           </div>
-          <p className="mt-4 font-serif-display text-sm italic text-bone/60">
-            {count}%
-          </p>
+          <p className="mt-4 font-serif-display text-sm italic text-bone/60">{count}%</p>
         </motion.div>
       )}
     </AnimatePresence>

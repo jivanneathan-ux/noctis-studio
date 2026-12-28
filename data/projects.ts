@@ -15,6 +15,81 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "ember-hours",
+    title: "Ember Hours",
+    category: "Editorial Portraits",
+    year: "2026",
+    location: "Lisbon, Portugal",
+    client: "Maison Ardo",
+    services: ["Art Direction", "Photography", "Retouching"],
+    cover: "/images/design/ember-hours.jpg",
+    gallery: [
+      "/images/design/ember-hours.jpg",
+      "/images/design/velvet-static.jpg",
+      "/images/design/salt-shadow.jpg",
+    ],
+    excerpt:
+      "An editorial portrait series about the quiet hour when a room becomes a story.",
+    description: [
+      "Maison Ardo asked for a series that felt closer to a memory than a campaign. We worked slowly, following gestures and letting the available light make the final edit.",
+      "The resulting portraits pair understated styling with deep shadow, giving each frame room to breathe and a sense of its own time.",
+    ],
+    quote: {
+      text: "They understood the story before we could put it into words.",
+      author: "Creative Director, Maison Ardo",
+    },
+  },
+  {
+    slug: "velvet-static",
+    title: "Velvet Static",
+    category: "Fashion Film",
+    year: "2026",
+    location: "Paris, France",
+    client: "Lune Atelier",
+    services: ["Direction", "Film", "Post-Production"],
+    cover: "/images/design/velvet-static.jpg",
+    gallery: [
+      "/images/design/velvet-static.jpg",
+      "/images/design/ember-hours.jpg",
+      "/images/design/showreel.jpg",
+    ],
+    excerpt:
+      "A fashion film built from fabric, shadow and the space between two movements.",
+    description: [
+      "Lune Atelier wanted movement to feel intentional rather than theatrical. We built the film around a single figure, dark fabric and a restrained visual rhythm.",
+      "The edit lets each frame hold its breath before moving on, creating a quiet tension that stays with the viewer.",
+    ],
+    quote: {
+      text: "The final film felt effortless, honest and completely ours.",
+      author: "Creative Director, Lune Atelier",
+    },
+  },
+  {
+    slug: "salt-shadow",
+    title: "Salt & Shadow",
+    category: "Portrait Series",
+    year: "2025",
+    location: "Reykjavík, Iceland",
+    client: "Independent",
+    services: ["Photography", "Direction", "Print"],
+    cover: "/images/design/salt-shadow.jpg",
+    gallery: [
+      "/images/design/salt-shadow.jpg",
+      "/images/design/ember-hours.jpg",
+      "/images/design/gallery-alley.jpg",
+    ],
+    excerpt:
+      "A portrait series shaped by winter light, salt air and the things left unsaid.",
+    description: [
+      "Shot over two winter weeks, Salt & Shadow follows people meeting the weather with quiet resistance. The series uses close framing and natural light to keep the gesture at its centre.",
+      "The final edit moves between warmth and cold, intimacy and distance, without explaining either.",
+    ],
+    quote: {
+      text: "They gave the silence a place in the frame.",
+      author: "Portrait Series, Reykjavík",
+    },
+  },
+  {
     slug: "velvet-hour",
     title: "Velvet Hour",
     category: "Fashion Editorial",

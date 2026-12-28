@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Selected photography and film projects by NOCTIS Studio — fashion, architecture, product, automotive and documentary.",
   openGraph: {
     title: "Selected Work — NOCTIS Studio",
-    description: "Six stories, lit with intent. Explore selected photography and film projects.",
+    description: `${projects.length} stories, lit with intent. Explore selected photography and film projects.`,
     images: ["/images/work/velvet-hour.jpg"],
   },
 };
@@ -20,11 +20,11 @@ export default function WorkPage() {
     <>
       <PageHero
         label="Portfolio"
-        title={<>Selected work,<br /><em className="italic text-bronze">2023—2025.</em></>}
+        title={<>Selected work,<br /><em className="italic text-bronze">2023—2026.</em></>}
         description="A selection of campaigns, editorials and documentary stories made with clients who care about the details."
         image="/images/work/monolith.jpg"
         imageAlt="Monumental concrete architecture at dusk"
-        meta="06 selected projects"
+        meta={`${String(projects.length).padStart(2, "0")} selected projects`}
       />
       <section aria-label="All projects" className="px-5 py-24 md:px-10 md:py-36">
         <div className="mx-auto max-w-[1600px]">

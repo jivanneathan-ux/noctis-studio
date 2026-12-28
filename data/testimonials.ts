@@ -8,6 +8,13 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     quote:
+      "They understood the story before we could put it into words. The final film felt effortless, honest and completely ours.",
+    name: "Inês Duarte",
+    role: "Creative Director",
+    company: "Lune Atelier",
+  },
+  {
+    quote:
       "Noctis rebuilt how our brand looks. The campaign they shot outperformed everything we had made before — and it still looks like us, only more so.",
     name: "Elena Marchetti",
     role: "Creative Director",
