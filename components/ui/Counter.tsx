@@ -23,7 +23,7 @@ export default function Counter({
     const start = performance.now();
     let raf = 0;
     function tick(now: number) {
-      const p = Math.min(1, (now - start) / duration);
+      const p = Math.max(0, Math.min(1, (now - start) / duration));
       const eased = 1 - Math.pow(1 - p, 4);
       setDisplay(Math.round(eased * value));
       if (p < 1) raf = requestAnimationFrame(tick);
