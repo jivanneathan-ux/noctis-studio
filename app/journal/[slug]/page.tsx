@@ -12,7 +12,7 @@ interface ArticlePageProps {
 }
 
 export function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.slug }));
+  return getArticleStaticParams();
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
@@ -35,7 +35,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();
-  const currentIndex = articles.findIndex((a) => a.slug === slug);
+  const currentIndex = articles.findIndex((a) => a.slug === article.slug);
   const nextArticle = articles[(currentIndex + 1) % articles.length];
 
   return (
