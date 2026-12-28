@@ -1,3 +1,5 @@
+import { featuredProjects } from "./featured-projects";
+
 export interface Project {
   slug: string;
   title: string;
@@ -247,11 +249,27 @@ export const projects: Project[] = [
   },
 ];
 
+/** All public project routes, with the six Home stories taking precedence. */
+export const allProjects: Project[] = [
+  ...featuredProjects,
+  ...projects.filter(
+    (project) => !featuredProjects.some((featured) => featured.slug === project.slug),
+  ),
+];
+
 export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+  return allProjects.find((p) => p.slug === slug);
 }
 
 export function getNextProject(slug: string): Project {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  const featuredIndex = featuredProjects.findIndex((p) => p.slug === slug);
+  if (featuredIndex >= 0) {
+    return featuredProjects[(featuredIndex + 1) % featuredProjects.length];
+  }
+
+  const archive = projects.filter(
+    (project) => !featuredProjects.some((featured) => featured.slug === project.slug),
+  );
+  const i = archive.findIndex((p) => p.slug === slug);
+  return archive[(i + 1) % archive.length] ?? featuredProjects[0];
 }

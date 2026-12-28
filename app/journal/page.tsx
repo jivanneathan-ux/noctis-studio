@@ -27,7 +27,7 @@ export default function JournalPage() {
         label="Journal"
         title={<>Notes from<br /><em className="italic text-bronze">the darkroom.</em></>}
         description="Essays, process notes and observations on photography, film and the people behind the frame."
-        image="/images/journal/journal-1.jpg"
+        image="/images/reference/journal/weight-of-shadow.webp"
         imageAlt="A single spotlight cutting through a dark studio"
         meta={`${articles.length} stories and counting`}
       />

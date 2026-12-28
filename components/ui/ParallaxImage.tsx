@@ -25,11 +25,11 @@ export default function ParallaxImage({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div style={{ y }} className="absolute inset-0 scale-[1.18]">
+      <motion.div style={{ y, scale: 1.25 }} className="absolute inset-0">
         <Image
           src={src}
           alt={alt}

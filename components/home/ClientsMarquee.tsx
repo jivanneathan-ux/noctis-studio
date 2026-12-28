@@ -27,8 +27,8 @@ export default function ClientsMarquee() {
           </div>
           <Reveal delay={0.14} className="lg:col-span-4">
             <p className="max-w-sm text-sm leading-relaxed text-ash">
-              We collaborate with founders, artists, entrepreneurs and individuals
-              who care about how their stories are seen and remembered.
+              We collaborate with brands, artists, agencies and individuals who care about
+              how their stories are seen and remembered.
             </p>
           </Reveal>
         </div>

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
-import { articles, getArticle } from "@/data/journal";
+import { articles, getArticle, getArticleStaticParams } from "@/data/journal";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;

@@ -3,6 +3,7 @@ export interface Testimonial {
   name: string;
   role: string;
   company: string;
+  image: string;
 }
 
 export const testimonials: Testimonial[] = [
@@ -11,36 +12,76 @@ export const testimonials: Testimonial[] = [
       "They understood the story before we could put it into words. The final film felt effortless, honest and completely ours.",
     name: "Inês Duarte",
     role: "Creative Director",
-    company: "Lune Atelier",
+    company: "Maison Ardo",
+    image: "/images/reference/testimonials/ines-duarte.webp",
   },
   {
     quote:
-      "Noctis rebuilt how our brand looks. The campaign they shot outperformed everything we had made before — and it still looks like us, only more so.",
-    name: "Elena Marchetti",
-    role: "Creative Director",
-    company: "Maison Noir",
+      "Calm on set, precise in the edit. NOCTIS gave our campaign a mood we had been chasing for two seasons.",
+    name: "Kenji Mori",
+    role: "Brand Lead",
+    company: "Kōgen Audio",
+    image: "/images/reference/testimonials/kenji-mori.webp",
   },
   {
     quote:
-      "Calm, precise and quietly obsessive about the details everyone else misses. Working with them felt like adding a very good eye to our team.",
-    name: "Daniel Okafor",
-    role: "Head of Brand",
-    company: "Meridian Group",
-  },
-  {
-    quote:
-      "They didn't just deliver photographs. They delivered a world our customers want to live in. The launch sold out in eleven days.",
-    name: "Sarah Lim",
-    role: "Founder",
-    company: "Oro & Co",
+      "The portraits feel like memories rather than photographs. Our guests still ask who made them.",
+    name: "Salma Benali",
+    role: "Owner",
+    company: "Riad Selma",
+    image: "/images/reference/testimonials/salma-benali.webp",
   },
 ];
 
-export const galleryImages = [
-  { src: "/images/gallery/gallery-1.jpg", alt: "Misty mountain valley at dawn", caption: "Dawn, Genting Highlands" },
-  { src: "/images/gallery/gallery-2.jpg", alt: "Editorial portrait in tailored suit", caption: "Portrait study N°4" },
-  { src: "/images/gallery/gallery-3.jpg", alt: "Monumental concrete architecture at dusk", caption: "Monolith, Rotterdam" },
-  { src: "/images/work/velvet-hour.jpg", alt: "Fashion editorial in crimson velvet", caption: "Velvet Hour, Paris" },
-  { src: "/images/work/night-drive.jpg", alt: "Sports car on wet road at night", caption: "Night Drive, Stuttgart" },
-  { src: "/images/work/salt-and-smoke.jpg", alt: "Documentary portrait in sea fog", caption: "Salt & Smoke, Penang" },
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  title: string;
+  category: string;
+}
+
+export const galleryImages: GalleryImage[] = [
+  {
+    src: "/images/reference/frames/quiet-hours.webp",
+    alt: "Veiled portrait in low light",
+    caption: "Quiet Hours",
+    title: "Quiet Hours",
+    category: "Portrait / Editorial",
+  },
+  {
+    src: "/images/reference/frames/the-new-form.webp",
+    alt: "Red fabric moving in dramatic light",
+    caption: "The New Form",
+    title: "The New Form",
+    category: "Fashion / Portrait",
+  },
+  {
+    src: "/images/reference/frames/somewhere-between.webp",
+    alt: "A wet alley illuminated by warm lanterns",
+    caption: "Somewhere Between",
+    title: "Somewhere Between",
+    category: "Travel / Documentary",
+  },
+  {
+    src: "/images/reference/frames/after-midnight.webp",
+    alt: "A city street at night beneath headlights",
+    caption: "After Midnight",
+    title: "After Midnight",
+    category: "Culture / Lifestyle",
+  },
+  {
+    src: "/images/reference/frames/in-motion.webp",
+    alt: "Red fabric moving through darkness",
+    caption: "In Motion",
+    title: "In Motion",
+    category: "Fashion / Campaign",
+  },
+  {
+    src: "/images/reference/frames/concrete-light.webp",
+    alt: "Monumental concrete architecture against a dark sky",
+    caption: "Concrete Light",
+    title: "Concrete Light",
+    category: "Architecture / Editorial",
+  },
 ];

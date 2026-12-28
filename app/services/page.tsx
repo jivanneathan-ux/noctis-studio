@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Services — NOCTIS Studio",
     description: "Photography, film, art direction and post-production under one roof.",
-    images: ["/images/showreel.jpg"],
+    images: ["/images/reference/studio/showreel.webp"],
   },
 };
 
@@ -23,9 +23,9 @@ export default function ServicesPage() {
         label="Services"
         title={<>One studio.<br /><em className="italic text-bronze">Every frame.</em></>}
         description="From the first mood board to the final colour grade, we bring the whole picture under one roof."
-        image="/images/showreel.jpg"
+        image="/images/reference/studio/showreel.webp"
         imageAlt="A cinematic film set lit with warm light"
-        meta="Photography / Film / Direction / Post"
+        meta="Photography / Film & Motion / Creative Direction / Post Production"
       />
 
       <section aria-labelledby="services-list" className="px-5 py-24 md:px-10 md:py-36">
@@ -51,7 +51,8 @@ export default function ServicesPage() {
               <Reveal key={step.number} delay={index * 0.08} className="h-full">
                 <article className="h-full bg-coal p-7">
                   <span className="font-serif-display text-sm italic text-bronze">{step.number}</span>
-                  <h3 className="font-serif-display mt-10 text-3xl font-light text-bone">{step.title}</h3>
+                  <p className="mt-10 text-[10px] uppercase tracking-[0.22em] text-ash">{step.title}</p>
+                  <h3 className="font-serif-display mt-3 text-3xl font-light text-bone">{step.heading}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ash">{step.description}</p>
                 </article>
               </Reveal>

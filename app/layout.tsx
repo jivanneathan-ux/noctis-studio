@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "cinematic photography",
     "editorial photography",
     "brand film",
-    "Kuala Lumpur studio",
+    "Lisbon photography studio",
   ],
   authors: [{ name: "NOCTIS Studio" }],
   creator: "NOCTIS Studio",
@@ -77,10 +77,8 @@ const jsonLd = {
   email: "hello@noctis.studio",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Unit 07, Level 12, Jalan Ampang",
-    addressLocality: "Kuala Lumpur",
-    postalCode: "50450",
-    addressCountry: "MY",
+    addressLocality: "Lisbon",
+    addressCountry: "PT",
   },
   sameAs: [
     "https://instagram.com",

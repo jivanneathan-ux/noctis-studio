@@ -6,7 +6,7 @@ import { SectionLabel } from "@/components/ui/Editorial";
 import Reveal from "@/components/ui/Reveal";
 
 export default function JournalPreview() {
-  const featured = ["the-weight-of-shadow", "chasing-blue-hour", "notes-from-reykjavik"]
+  const featured = ["the-weight-of-shadow", "chasing-blue-hour", "notes-from-reykjav-k"]
     .map((slug) => articles.find((article) => article.slug === slug))
     .filter((article) => article !== undefined);
 

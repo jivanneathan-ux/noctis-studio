@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export default function ServiceAccordion({ services }: ServiceAccordionProps) {
             <button
               onClick={() => setOpenId(open ? null : service.id)}
               aria-expanded={open}
-              aria-controls={`service-${service.id}`}
+              aria-controls={open ? `service-${service.id}` : undefined}
               className="group flex w-full items-center gap-5 py-7 text-left md:gap-10 md:py-9"
             >
               <span className="font-serif-display text-sm italic text-bronze">
@@ -56,7 +57,16 @@ export default function ServiceAccordion({ services }: ServiceAccordionProps) {
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="grid gap-8 pb-10 pl-0 md:grid-cols-2 md:pl-24">
+                  <div className="grid gap-8 pb-10 pl-0 md:grid-cols-[160px_1fr_1fr] md:pl-24">
+                    <div className="img-zoom relative aspect-[4/3] overflow-hidden bg-charcoal md:aspect-[4/5]">
+                      <Image
+                        src={service.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, 160px"
+                        className="editorial-image object-cover"
+                      />
+                    </div>
                     <div>
                       <p className="max-w-md leading-relaxed text-bone/70">
                         {service.description}

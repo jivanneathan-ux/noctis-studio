@@ -7,10 +7,10 @@ import Reveal from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/Editorial";
 
 const frames = [
-  "/images/design/showreel.jpg",
-  "/images/design/studio-bts.jpg",
-  "/images/design/hero.jpg",
-  "/images/design/velvet-static.jpg",
+  "/images/reference/studio/showreel.webp",
+  "/images/reference/studio/production.webp",
+  "/images/reference/studio/red-frame.webp",
+  "/images/reference/studio/film-motion.webp",
 ];
 
 export default function Showreel() {
@@ -44,7 +44,7 @@ export default function Showreel() {
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[8px] uppercase tracking-[0.22em] text-ash md:text-[9px]">
               <span>NOCTIS — Showreel 2026</span>
               <span>24 FPS · 2.39:1 · ProRes 4444</span>
-              <span>Reel / 01</span>
+              <span>03:48</span>
             </div>
           </Reveal>
         </div>
@@ -70,7 +70,7 @@ export default function Showreel() {
             </button>
             <div className="absolute bottom-5 left-5 flex items-center gap-3 text-[8px] uppercase tracking-[0.22em] text-bone/65 md:bottom-7 md:left-7 md:text-[9px]">
               <span className={`h-1.5 w-1.5 rounded-full ${playing ? "bg-ember" : "bg-bone/50"}`} />
-              {playing ? "Playing frame study" : "Play — Showreel"}
+              {playing ? "Playing showreel preview" : "Play — Showreel"}
             </div>
             <span className="absolute right-5 top-5 text-[9px] tracking-[0.2em] text-bone/60 md:right-7 md:top-7">
               {String(active + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
@@ -94,7 +94,7 @@ export default function Showreel() {
               between the obvious ones.
             </p>
             <p className="mt-5 text-[9px] uppercase tracking-[0.22em] text-bone/40">
-              Frame study · Sound optional
+              Showreel · 03:48
             </p>
           </Reveal>
         </div>

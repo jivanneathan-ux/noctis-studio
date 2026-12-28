@@ -67,10 +67,11 @@ export default function ContactForm() {
         Approximate budget
         <select name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
           <option value="" className="bg-ink">Select a range</option>
-          <option value="Under RM 10,000" className="bg-ink">Under RM 10,000</option>
-          <option value="RM 10,000 — RM 25,000" className="bg-ink">RM 10,000 — RM 25,000</option>
-          <option value="RM 25,000 — RM 50,000" className="bg-ink">RM 25,000 — RM 50,000</option>
-          <option value="RM 50,000+" className="bg-ink">RM 50,000+</option>
+            <option value="Not sure yet" className="bg-ink">Not sure yet</option>
+            <option value="Under €5,000" className="bg-ink">Under €5,000</option>
+            <option value="€5,000 — €15,000" className="bg-ink">€5,000 — €15,000</option>
+            <option value="€15,000 — €30,000" className="bg-ink">€15,000 — €30,000</option>
+            <option value="€30,000+" className="bg-ink">€30,000+</option>
         </select>
       </label>
       <label className={labelClass}>

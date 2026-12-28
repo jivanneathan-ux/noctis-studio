@@ -10,7 +10,7 @@ export default function BehindTheScenes() {
     >
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
-          <SectionLabel number="02" label="Behind the Scenes" />
+          <SectionLabel label="Behind the Scenes" />
         </Reveal>
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">

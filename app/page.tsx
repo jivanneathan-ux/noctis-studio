@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import SelectedWork from "@/components/home/SelectedWork";
 import BehindTheScenes from "@/components/home/BehindTheScenes";
+import StudioIntro from "@/components/home/StudioIntro";
 import ServicesPreview from "@/components/home/ServicesPreview";
 import Showreel from "@/components/home/Showreel";
 import Approach from "@/components/home/Approach";
@@ -39,6 +40,7 @@ export default function Home() {
       <Hero />
       <SelectedWork />
       <BehindTheScenes />
+      <StudioIntro />
       <ServicesPreview />
       <Showreel />
       <Approach />

@@ -7,21 +7,21 @@ const principles = [
     number: "01",
     label: "Observe",
     title: "Find the moment.",
-    text: "We watch before we shoot. Gestures, glances and small details that make a story feel lived in.",
+    text: "We watch before we shoot. Gestures, glances and details that make a story feel lived in.",
   },
   {
     numeral: "II",
     number: "02",
-    label: "Direct",
+    label: "Compose",
     title: "Give it direction.",
-    text: "Every frame balances light, space and movement until it speaks a visual language of its own.",
+    text: "Every frame balances light, space and movement until it speaks its own language.",
   },
   {
     numeral: "III",
     number: "03",
-    label: "Distill",
+    label: "Preserve",
     title: "Make it last.",
-    text: "We craft work that stays meaningful long after the campaign, the season or the moment has passed.",
+    text: "Work that stays meaningful after the campaign, the season or the moment has passed.",
   },
 ];
 

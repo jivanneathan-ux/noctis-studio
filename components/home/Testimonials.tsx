@@ -52,7 +52,7 @@ export default function Testimonials() {
               <figcaption className="mt-9 flex items-center justify-center gap-3">
                 <span className="relative h-10 w-10 overflow-hidden rounded-full border border-line bg-smoke">
                   <Image
-                    src={active === 0 ? "/images/design/ember-hours.jpg" : "/images/design/gallery-alley.jpg"}
+                    src={testimonial.image}
                     alt=""
                     fill
                     sizes="40px"

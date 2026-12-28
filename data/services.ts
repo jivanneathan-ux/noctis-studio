@@ -6,6 +6,7 @@ export interface Service {
   description: string;
   deliverables: string[];
   startingAt: string;
+  image: string;
 }
 
 export const services: Service[] = [
@@ -13,91 +14,71 @@ export const services: Service[] = [
     id: "photography",
     number: "01",
     title: "Photography",
-    short: "Editorial, campaign and product photography with a cinematic eye.",
+    short: "Portraits, fashion, lifestyle, editorial, architecture and commercial work, shot with a calm and considered eye.",
     description:
-      "Campaigns, editorials and product stories photographed on digital and film. We art-direct, light and shoot in-house, so the image you approve is the image we made — no hand-offs, no dilution.",
-    deliverables: [
-      "Campaign & lookbook photography",
-      "Product & still-life photography",
-      "Editorial & portraiture",
-      "Retouching & colour grading",
-      "Licensing & usage rights",
-    ],
-    startingAt: "From RM 8,500 / day",
+      "Portraits, fashion, lifestyle, editorial, architecture and commercial work, shot with a calm and considered eye. We art-direct, light and shoot in-house.",
+    deliverables: ["Portraits", "Fashion", "Lifestyle", "Editorial", "Architecture", "Commercial"],
+    startingAt: "Scoped to your project",
+    image: "/images/reference/studio/photography.webp",
   },
   {
     id: "film",
     number: "02",
     title: "Film & Motion",
-    short: "Brand films, commercials and motion stills that move people.",
+    short: "Brand films, commercials, music videos and documentaries built around movement, sound and feeling.",
     description:
-      "From six-second loops to full brand films, our motion work shares the same discipline as our stills: one idea, one light, no filler. Directed, shot and finished by the studio.",
-    deliverables: [
-      "Brand films & commercials",
-      "Social motion & loops",
-      "Product films",
-      "Documentary & short-form",
-      "Colour grading & sound design",
-    ],
-    startingAt: "From RM 18,000 / project",
+      "Brand films, commercials, music videos and documentaries built around movement, sound and feeling. From the first treatment to the final cut, one studio keeps the idea intact.",
+    deliverables: ["Brand Films", "Commercials", "Music Videos", "Documentaries", "Social Cut-downs"],
+    startingAt: "Scoped to your project",
+    image: "/images/reference/studio/film-motion.webp",
   },
   {
     id: "direction",
     number: "03",
-    title: "Art Direction",
-    short: "Visual worlds built before the first frame is shot.",
+    title: "Creative Direction",
+    short: "Concepts, treatments, casting and art direction that give every frame a reason to exist.",
     description:
-      "Concept, casting, set design and styling — the invisible half of every great image. We build the world first, then photograph it, so every frame feels inevitable.",
-    deliverables: [
-      "Creative concept & mood films",
-      "Casting & styling direction",
-      "Set design & production design",
-      "Visual identity for campaigns",
-      "On-set creative direction",
-    ],
-    startingAt: "From RM 6,000 / project",
+      "Concepts, treatments, casting and art direction that give every frame a reason to exist. We build the world before the first frame is shot.",
+    deliverables: ["Concept Development", "Art Direction", "Visual Storytelling", "Casting", "Production Planning"],
+    startingAt: "Scoped to your project",
+    image: "/images/reference/studio/production.webp",
   },
   {
     id: "post",
     number: "04",
-    title: "Post-Production",
-    short: "Retouching, grading and finishing with a filmic hand.",
+    title: "Post Production",
+    short: "Editing, retouching, colour grading and sound design that bring the whole piece together.",
     description:
-      "Colour grading, retouching and finishing that protect the photograph's intent. We grade in-house on calibrated screens, and we never ship an image we wouldn't sign.",
-    deliverables: [
-      "Colour grading (stills & film)",
-      "High-end retouching",
-      "Compositing & set extension",
-      "Print & large-format preparation",
-      "Archiving & delivery systems",
-    ],
-    startingAt: "From RM 3,500 / project",
+      "Editing, retouching, colour grading and sound design that bring the whole piece together. We finish every frame with care and deliver it in the format you need.",
+    deliverables: ["Editing", "Retouching", "Colour Grading", "Sound Design", "Delivery & Mastering"],
+    startingAt: "Scoped to your project",
+    image: "/images/reference/frames/somewhere-between.webp",
   },
 ];
 
 export const processSteps = [
   {
     number: "01",
-    title: "Listen",
-    description:
-      "We start with your brief and your business, not our portfolio. Every project begins with a conversation about what the image needs to do — and what it must never do.",
+    title: "Brief",
+    heading: "Listen & shape.",
+    description: "A short call to understand the story, audience, timing and budget.",
   },
   {
     number: "02",
-    title: "Design",
-    description:
-      "Concept, references, casting and light. We build the world on paper first — mood films, test shots, a shot list with intent — so the shoot day is execution, not improvisation.",
+    title: "Pre-production",
+    heading: "Plan every frame.",
+    description: "Treatment, moodboards, locations, casting and a shot list everyone agrees on.",
   },
   {
     number: "03",
-    title: "Create",
-    description:
-      "On set, we shoot with restraint: one idea, one light, no filler. You see the work as it happens, and we adjust together — calmly, without theatre.",
+    title: "Production",
+    heading: "Make the work.",
+    description: "A small, calm crew on set. We stay flexible so real moments can happen.",
   },
   {
     number: "04",
-    title: "Refine",
-    description:
-      "Grading, retouching and finishing in-house. Two structured review rounds, then delivery in every format you need — print, web, motion and archive.",
+    title: "Post & Delivery",
+    heading: "Finish with care.",
+    description: "Edit, colour, retouch and sound, delivered in every format you need.",
   },
 ];

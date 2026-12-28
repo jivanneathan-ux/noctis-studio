@@ -115,7 +115,7 @@ export default function Footer() {
         </div>
         <div className="mx-auto flex max-w-[1800px] flex-col gap-2 border-t border-line py-5 text-[9px] uppercase tracking-[0.2em] text-ash sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} NOCTIS Studio. All rights reserved.</p>
-          <p>Kuala Lumpur — Working worldwide</p>
+          <p>{site.location}</p>
         </div>
       </div>
     </footer>

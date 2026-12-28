@@ -1,15 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { galleryImages } from "@/data/testimonials";
 import { PillLink, SectionLabel } from "@/components/ui/Editorial";
 import Reveal from "@/components/ui/Reveal";
-
-const frames = [
-  { src: "/images/design/gallery-night.jpg", alt: "A car on a wet city street at night", label: "FR 01", className: "md:w-full" },
-  { src: "/images/design/gallery-alley.jpg", alt: "A lantern-lit alley after rain", label: "FR 02", className: "md:ml-auto md:w-[86%]" },
-  { src: "/images/work/night-drive.jpg", alt: "Night drive through the city", label: "FR 03", className: "md:w-full" },
-  { src: "/images/work/salt-and-smoke.jpg", alt: "A quiet portrait in sea fog", label: "FR 04", className: "md:ml-auto md:w-[76%]" },
-  { src: "/images/gallery/gallery-1.jpg", alt: "Atmospheric landscape in early light", label: "FR 05", className: "md:w-full" },
-];
 
 export default function GalleryStrip() {
   return (
@@ -46,25 +40,43 @@ export default function GalleryStrip() {
           </Reveal>
         </div>
 
-        <div className="mt-14 space-y-8 md:mt-20 md:space-y-12">
-          {frames.map((frame, index) => (
-            <Reveal key={frame.label} delay={index * 0.04}>
-              <Link
-                href="/work"
-                className={`group relative block aspect-[16/10] overflow-hidden bg-smoke md:aspect-[2/1] ${frame.className}`}
-                aria-label={`Explore ${frame.label}`}
-              >
-                <Image
-                  src={frame.src}
-                  alt={frame.alt}
-                  fill
-                  sizes="(min-width: 1800px) 1800px, 100vw"
-                  className="img-zoom editorial-image object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-ink/10" />
-                <span className="absolute left-5 top-5 text-[9px] uppercase tracking-[0.22em] text-bone/60 md:left-7 md:top-7">
-                  {frame.label}
-                </span>
+        <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {galleryImages.map((frame, index) => (
+            <Reveal
+              key={frame.title}
+              delay={index * 0.05}
+              className={index % 3 === 1 ? "lg:pt-16" : ""}
+            >
+              <Link href="/work" className="group block" aria-label={`Explore ${frame.title}`}>
+                <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-smoke">
+                  <Image
+                    src={frame.src}
+                    alt={frame.alt}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="editorial-image object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/10" />
+                  <span className="absolute left-5 top-5 text-[9px] uppercase tracking-[0.22em] text-bone/70">
+                    FR {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-bone/30 bg-ink/20 text-bone opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </div>
+                <div className="mt-5 flex items-start justify-between gap-4 border-t border-line pt-4">
+                  <div>
+                    <h3 className="font-serif-display text-3xl font-light text-bone transition-colors group-hover:text-bronze">
+                      {frame.title}
+                    </h3>
+                    <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-ash">
+                      {frame.category}
+                    </p>
+                  </div>
+                  <span className="pt-1 text-[9px] tracking-[0.18em] text-ash">
+                    {String(index + 1).padStart(2, "0")} / 06
+                  </span>
+                </div>
               </Link>
             </Reveal>
           ))}

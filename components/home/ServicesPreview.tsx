@@ -1,15 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
 import { PillLink, SectionLabel } from "@/components/ui/Editorial";
 import Reveal from "@/components/ui/Reveal";
-
-const tags: Record<string, string> = {
-  photography: "Portrait · Fashion · Editorial · Commercial",
-  film: "Brand film · Commercial · Music video · Documentary",
-  direction: "Concept · Casting · Set design · Styling",
-  post: "Edit · Retouch · Colour · Sound",
-};
 
 export default function ServicesPreview() {
   return (
@@ -56,16 +50,27 @@ export default function ServicesPreview() {
                 <span className="pt-2 text-[10px] tracking-[0.2em] text-ember">
                   {service.number}
                 </span>
-                <div>
-                  <h3 className="font-serif-display text-4xl font-light leading-none text-bone transition-colors group-hover:text-bronze md:text-6xl">
-                    {service.title}
-                  </h3>
-                  <p className="mt-5 max-w-md text-xs leading-relaxed text-ash md:text-sm">
-                    {service.short}
-                  </p>
-                  <p className="mt-4 text-[8px] uppercase tracking-[0.2em] text-bone/35 md:text-[9px]">
-                    {tags[service.id]}
-                  </p>
+                <div className="grid gap-5 md:grid-cols-[150px_1fr] md:items-center">
+                  <div className="img-zoom relative hidden aspect-[4/3] overflow-hidden bg-charcoal md:block">
+                    <Image
+                      src={service.image}
+                      alt=""
+                      fill
+                      sizes="150px"
+                      className="editorial-image object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-serif-display text-4xl font-light leading-none text-bone transition-colors group-hover:text-bronze md:text-6xl">
+                      {service.title}
+                    </h3>
+                    <p className="mt-5 max-w-md text-xs leading-relaxed text-ash md:text-sm">
+                      {service.short}
+                    </p>
+                    <p className="mt-4 text-[8px] uppercase tracking-[0.2em] text-bone/35 md:text-[9px]">
+                      {service.deliverables.join(" · ")}
+                    </p>
+                  </div>
                 </div>
                 <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-bone/60 transition-all duration-300 group-hover:border-bronze group-hover:bg-bronze group-hover:text-ink md:h-12 md:w-12">
                   <ArrowUpRight size={16} strokeWidth={1.4} />
